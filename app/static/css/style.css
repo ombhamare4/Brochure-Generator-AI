@@ -1,0 +1,285 @@
+/* Extra styles beyond Tailwind utilities. */
+
+/* ---------- Ambient background glow ---------- */
+.gold-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 85% -10%, rgba(250, 204, 21, 0.16), transparent 70%),
+    radial-gradient(45% 35% at 10% 110%, rgba(234, 179, 8, 0.10), transparent 70%);
+}
+
+html:not(.dark) .gold-glow {
+  background:
+    radial-gradient(60% 45% at 85% -10%, rgba(234, 179, 8, 0.22), transparent 70%),
+    radial-gradient(45% 35% at 10% 110%, rgba(234, 179, 8, 0.14), transparent 70%);
+}
+
+/* ---------- Glowing orb ---------- */
+.orb {
+  width: 108px;
+  height: 108px;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 32% 30%, #fef9c3 0%, #fde047 22%, #eab308 48%, #713f12 78%, #1c1917 100%);
+  box-shadow:
+    0 0 45px 8px rgba(250, 204, 21, 0.35),
+    0 0 120px 30px rgba(234, 179, 8, 0.15),
+    inset 0 0 25px rgba(0, 0, 0, 0.55);
+  animation: orb-float 5s ease-in-out infinite;
+}
+
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0) scale(1); filter: saturate(1); }
+  50% { transform: translateY(-7px) scale(1.03); filter: saturate(1.25); }
+}
+
+/* ---------- Gold gradient text ---------- */
+.gold-text {
+  background: linear-gradient(100deg, #fde047 10%, #eab308 55%, #ca8a04 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Feature cards ---------- */
+.feature-card {
+  border-radius: 1.25rem;
+  padding: 1.1rem 1.15rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgb(214 211 209);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.dark .feature-card {
+  background: rgba(18, 18, 16, 0.85);
+  border-color: #2a2a24;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(234, 179, 8, 0.45);
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.9rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.1rem;
+  background: rgba(250, 204, 21, 0.15);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.feature-desc {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgb(120 113 108);
+}
+
+.dark .feature-desc { color: rgb(168 162 158); }
+
+/* ---------- Toolbar buttons ---------- */
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(214 211 209);
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.toolbar-btn:hover {
+  background-color: rgb(231 229 228);
+  border-color: rgba(234, 179, 8, 0.5);
+}
+
+.dark .toolbar-btn { border-color: #2a2a24; }
+.dark .toolbar-btn:hover { background-color: #1e1e1a; }
+
+.toolbar-btn-gold {
+  background-color: #facc15 !important;
+  border-color: #facc15 !important;
+  color: #0a0a08 !important;
+}
+
+.toolbar-btn-gold:hover { background-color: #fde047 !important; }
+
+/* ---------- Model select dropdown ----------
+   The native <select> popup ignores page styles, so the options must be
+   styled explicitly and color-scheme set to get a dark popup. */
+#model-select {
+  color-scheme: light;
+}
+
+.dark #model-select {
+  color-scheme: dark;
+}
+
+#model-select option {
+  background-color: #ffffff;
+  color: #1c1917;
+}
+
+.dark #model-select option {
+  background-color: #1e1e1a;
+  color: #f5f5f4;
+}
+
+/* ---------- Progress chips ---------- */
+.progress-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  color: #ca8a04;
+}
+
+.dark .progress-chip { color: #fde047; }
+
+.progress-chip[data-active] .chip-marker { animation: blink 1s steps(1) infinite; }
+
+/* ---------- History (sidebar) ---------- */
+.history-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.83rem;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.history-item:hover { background-color: rgb(231 229 228); }
+.dark .history-item:hover { background-color: #1e1e1a; }
+
+.history-item .history-delete {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  font-size: 0.75rem;
+}
+
+.history-item:hover .history-delete { opacity: 0.7; }
+.history-item .history-delete:hover { opacity: 1; }
+
+.history-group-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgb(120 113 108);
+  padding: 0 0.25rem 0.35rem;
+}
+
+.dark .history-group-label { color: rgb(168 162 158); }
+
+/* ---------- Thin scrollbars ---------- */
+.thin-scroll::-webkit-scrollbar { width: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: rgba(120, 113, 108, 0.35); border-radius: 9999px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Rendered markdown ---------- */
+.markdown-body { line-height: 1.75; }
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  font-weight: 800;
+  margin: 1.4em 0 0.5em;
+  line-height: 1.25;
+}
+
+.markdown-body h1 { font-size: 1.65rem; }
+.markdown-body h2 { font-size: 1.3rem; }
+.markdown-body h3 { font-size: 1.08rem; }
+
+.markdown-body p { margin: 0.7em 0; }
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0.7em 0;
+  padding-left: 1.5em;
+}
+
+.markdown-body ul { list-style: disc; }
+.markdown-body ol { list-style: decimal; }
+
+.markdown-body a {
+  color: #ca8a04;
+  text-decoration: underline;
+}
+
+.dark .markdown-body a { color: #fde047; }
+
+.markdown-body blockquote {
+  border-left: 3px solid #eab308;
+  padding-left: 1em;
+  margin: 0.9em 0;
+  color: rgb(120 113 108);
+}
+
+.markdown-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+  background-color: rgb(231 229 228);
+  border-radius: 0.35rem;
+  padding: 0.15em 0.4em;
+}
+
+.dark .markdown-body code { background-color: #1e1e1a; }
+
+.markdown-body pre {
+  background-color: #121210;
+  border: 1px solid #2a2a24;
+  border-radius: 1rem;
+  padding: 1em;
+  margin: 0.9em 0;
+  overflow-x: auto;
+}
+
+.markdown-body pre code { background: none; padding: 0; }
+
+.markdown-body hr {
+  border-color: rgba(120, 113, 108, 0.35);
+  margin: 1.5em 0;
+}
+
+.markdown-body table {
+  border-collapse: collapse;
+  margin: 0.9em 0;
+  width: 100%;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid rgba(120, 113, 108, 0.4);
+  padding: 0.4em 0.8em;
+  text-align: left;
+}
+
+/* Blinking cursor shown while streaming */
+.streaming-cursor::after {
+  content: "▍";
+  animation: blink 1s steps(1) infinite;
+  color: #facc15;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}

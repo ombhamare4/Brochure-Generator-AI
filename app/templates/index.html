@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Website Brochure Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: { sans: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"] },
+          colors: {
+            ink: { 950: "#0a0a08", 900: "#121210", 850: "#171714", 800: "#1e1e1a", 700: "#2a2a24" },
+            gold: { 300: "#fde047", 400: "#facc15", 500: "#eab308", 600: "#ca8a04" }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github-dark.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/common.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-stone-200 text-stone-900 dark:bg-ink-950 dark:text-stone-100 h-screen overflow-hidden font-sans antialiased transition-colors duration-300">
+
+  <!-- Heroicons Solid sprite (https://heroicons.com) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="icon-pencil-square" viewBox="0 0 24 24">
+        <path d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z" />
+        <path d="M5.25 5.25a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3V13.5a.75.75 0 0 0-1.5 0v5.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V8.25a1.5 1.5 0 0 1 1.5-1.5h5.25a.75.75 0 0 0 0-1.5H5.25Z" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-x-mark" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-magnifying-glass" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-bars-3" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.592-1.591ZM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12ZM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591Z" />
+      </symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-cpu-chip" viewBox="0 0 24 24">
+        <path d="M16.5 7.5h-9v9h9v-9Z" />
+        <path fill-rule="evenodd" d="M8.25 2.25A.75.75 0 0 1 9 3v.75h2.25V3a.75.75 0 0 1 1.5 0v.75H15V3a.75.75 0 0 1 1.5 0v.75h.75a3 3 0 0 1 3 3v.75H21A.75.75 0 0 1 21 9h-.75v2.25H21a.75.75 0 0 1 0 1.5h-.75V15H21a.75.75 0 0 1 0 1.5h-.75v.75a3 3 0 0 1-3 3h-.75V21a.75.75 0 0 1-1.5 0v-.75h-2.25V21a.75.75 0 0 1-1.5 0v-.75H9V21a.75.75 0 0 1-1.5 0v-.75h-.75a3 3 0 0 1-3-3v-.75H3A.75.75 0 0 1 3 15h.75v-2.25H3a.75.75 0 0 1 0-1.5h.75V9H3a.75.75 0 0 1 0-1.5h.75v-.75a3 3 0 0 1 3-3h.75V3a.75.75 0 0 1 .75-.75ZM6 6.75A.75.75 0 0 1 6.75 6h10.5a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V6.75Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-newspaper" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M4.125 3C3.089 3 2.25 3.84 2.25 4.875V18a3 3 0 0 0 3 3h15a3 3 0 0 1-3-3V4.875C17.25 3.839 16.41 3 15.375 3H4.125ZM12 9.75a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5H12Zm-.75-2.25a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H12a.75.75 0 0 1-.75-.75ZM6 12.75a.75.75 0 0 0 0 1.5h7.5a.75.75 0 0 0 0-1.5H6Zm-.75 3.75a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5H6a.75.75 0 0 1-.75-.75ZM6 6.75a.75.75 0 0 0-.75.75v3c0 .414.336.75.75.75h3a.75.75 0 0 0 .75-.75v-3A.75.75 0 0 0 9 6.75H6Z" clip-rule="evenodd" />
+        <path d="M18.75 6.75h1.875c.621 0 1.125.504 1.125 1.125V18a1.5 1.5 0 0 1-3 0V6.75Z" />
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-clipboard" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M10.5 3A1.501 1.501 0 0 0 9 4.5h6A1.5 1.5 0 0 0 13.5 3h-3Zm-2.693.178A3 3 0 0 1 10.5 1.5h3a3 3 0 0 1 2.694 1.678c.497.042.992.092 1.486.15 1.497.173 2.57 1.46 2.57 2.929V19.5a3 3 0 0 1-3 3H6.75a3 3 0 0 1-3-3V6.257c0-1.47 1.073-2.756 2.57-2.93.493-.057.989-.107 1.487-.15Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-arrow-down-tray" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-arrow-path" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M4.755 10.059a7.5 7.5 0 0 1 12.548-3.364l1.903 1.903h-3.183a.75.75 0 1 0 0 1.5h4.992a.75.75 0 0 0 .75-.75V4.356a.75.75 0 0 0-1.5 0v3.18l-1.9-1.9A9 9 0 0 0 3.306 9.67a.75.75 0 1 0 1.45.388Zm15.408 3.352a.75.75 0 0 0-.919.53 7.5 7.5 0 0 1-12.548 3.364l-1.902-1.903h3.183a.75.75 0 0 0 0-1.5H2.984a.75.75 0 0 0-.75.75v4.992a.75.75 0 0 0 1.5 0v-3.18l1.9 1.9a9 9 0 0 0 15.059-4.035.75.75 0 0 0-.53-.918Z" clip-rule="evenodd" />
+      </symbol>
+      <symbol id="icon-paper-airplane" viewBox="0 0 24 24">
+        <path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 1 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Ambient gold glow -->
+  <div class="gold-glow" aria-hidden="true"></div>
+
+  <div class="relative z-10 flex h-full">
+
+    <!-- ======== Sidebar ======== -->
+    <aside id="sidebar"
+      class="fixed lg:static inset-y-0 left-0 z-30 w-72 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col bg-white/95 dark:bg-ink-900/95 lg:dark:bg-ink-900/70 backdrop-blur border-r border-stone-300 dark:border-ink-700 rounded-r-3xl lg:rounded-none">
+
+      <div class="flex items-center justify-between px-4 pt-4 pb-2">
+        <div class="flex items-center gap-1">
+          <button id="new-chat-btn" type="button" title="New brochure"
+            class="p-2 rounded-xl hover:bg-stone-200 dark:hover:bg-ink-800 transition text-stone-500 dark:text-stone-400">
+            <svg class="w-5 h-5" fill="currentColor"><use href="#icon-pencil-square"/></svg>
+          </button>
+          <button id="clear-history-btn" type="button" title="Clear history"
+            class="p-2 rounded-xl hover:bg-stone-200 dark:hover:bg-ink-800 transition text-stone-500 dark:text-stone-400">
+            <svg class="w-5 h-5" fill="currentColor"><use href="#icon-trash"/></svg>
+          </button>
+        </div>
+        <button id="sidebar-close-btn" type="button" title="Close sidebar"
+          class="p-2 rounded-xl hover:bg-stone-200 dark:hover:bg-ink-800 transition text-stone-500 dark:text-stone-400 lg:hidden">
+          <svg class="w-5 h-5" fill="currentColor"><use href="#icon-x-mark"/></svg>
+        </button>
+      </div>
+
+      <div class="px-4 pb-3">
+        <div class="flex items-center gap-2 rounded-2xl bg-stone-100 dark:bg-ink-800 border border-stone-300 dark:border-ink-700 px-3.5 py-2.5">
+          <input id="history-search" type="text" placeholder="Search"
+            class="flex-1 bg-transparent outline-none text-sm placeholder-stone-400 dark:placeholder-stone-500">
+          <svg class="w-4 h-4 text-stone-400 dark:text-stone-500" fill="currentColor"><use href="#icon-magnifying-glass"/></svg>
+        </div>
+      </div>
+
+      <nav id="history-groups" class="flex-1 overflow-y-auto px-4 pb-3 space-y-4 thin-scroll">
+        <p id="history-empty" class="text-sm text-stone-400 dark:text-stone-500 px-1 pt-2">
+          Your generated brochures will appear here.
+        </p>
+      </nav>
+
+      <div class="p-4">
+        <div class="rounded-2xl p-4 bg-gradient-to-br from-gold-500/25 via-gold-500/10 to-transparent border border-gold-500/30">
+          <p class="text-sm font-semibold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor"><use href="#icon-bolt"/></svg>
+            AI-powered brochures
+          </p>
+          <p class="mt-1 text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+            Crawls the site, picks the relevant pages and writes the brochure for you.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-20 bg-black/60 lg:hidden"></div>
+
+    <!-- ======== Main column ======== -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between px-4 sm:px-8 py-4">
+        <div class="flex items-center gap-3">
+          <button id="sidebar-open-btn" type="button" title="Open sidebar"
+            class="p-2 rounded-xl hover:bg-stone-300/60 dark:hover:bg-ink-800 transition lg:hidden">
+            <svg class="w-5 h-5" fill="currentColor"><use href="#icon-bars-3"/></svg>
+          </button>
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-gold-400 text-ink-950 flex items-center justify-center text-lg font-extrabold shadow-lg shadow-gold-500/30">B</span>
+            <span class="font-bold tracking-tight">BrochureHub</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" title="Toggle theme"
+            class="p-2 rounded-xl hover:bg-stone-300/60 dark:hover:bg-ink-800 transition">
+            <span id="theme-icon" class="block w-5 h-5"></span>
+          </button>
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 text-ink-950 flex items-center justify-center text-sm font-bold ring-2 ring-gold-500/40">AI</span>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main id="content" class="flex-1 overflow-y-auto thin-scroll">
+        <div class="max-w-3xl mx-auto px-4 sm:px-8 pb-16">
+
+          <!-- Hero -->
+          <section id="hero" class="text-center pt-6 sm:pt-10 pb-8">
+            <div class="orb mx-auto mb-7" aria-hidden="true"></div>
+            <h1 class="text-3xl sm:text-[2.6rem] font-extrabold tracking-tight leading-tight">
+              Welcome <span class="gold-text">back!</span>
+            </h1>
+            <p class="mt-3 text-stone-500 dark:text-stone-400">
+              Which website do you want to turn into a brochure today?
+            </p>
+          </section>
+
+          <!-- Prompt bar -->
+          <form id="brochure-form" novalidate
+            class="rounded-3xl bg-white dark:bg-ink-900 border border-stone-300 dark:border-ink-700 shadow-2xl shadow-black/30 dark:shadow-black/60 p-3 sm:p-4 focus-within:border-gold-500/60 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-0 px-2 pt-1">
+              <input id="company-name" name="company_name" type="text" required placeholder="Company name"
+                class="sm:flex-[0.8] bg-transparent outline-none py-2 placeholder-stone-400 dark:placeholder-stone-500 min-w-0">
+              <div class="hidden sm:block w-px self-stretch my-2 mx-3 bg-stone-300 dark:bg-ink-700"></div>
+              <input id="website-url" name="url" type="url" required placeholder="https://huggingface.co"
+                class="sm:flex-[1.2] bg-transparent outline-none py-2 placeholder-stone-400 dark:placeholder-stone-500 min-w-0">
+            </div>
+            <div class="flex items-center justify-between mt-2 px-1">
+              <label class="flex items-center gap-2 rounded-full border border-stone-300 dark:border-ink-700 bg-stone-100 dark:bg-ink-800 pl-3 pr-2 py-1.5 text-sm cursor-pointer hover:border-gold-500/50 transition">
+                <span class="w-5 h-5 rounded-full bg-gold-400/20 text-gold-500 flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5" fill="currentColor"><use href="#icon-sparkles"/></svg>
+                </span>
+                <select id="model-select" class="bg-transparent outline-none cursor-pointer text-sm dark:[color-scheme:dark]">
+                  {% for model in models %}
+                  <option value="{{ model }}" {% if model == default_model %}selected{% endif %}>{{ model }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+              <button id="generate-btn" type="submit" title="Generate (Ctrl+Enter)"
+                class="w-11 h-11 rounded-full bg-gold-400 hover:bg-gold-300 disabled:opacity-60 disabled:cursor-not-allowed text-ink-950 flex items-center justify-center shadow-lg shadow-gold-500/30 transition">
+                <svg id="spinner" class="hidden animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+                <svg id="send-icon" class="h-5 w-5" fill="currentColor"><use href="#icon-paper-airplane"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <p id="error-box" class="hidden mt-4 text-sm text-red-500 dark:text-red-400 bg-red-500/10 border border-red-500/30 rounded-2xl px-4 py-3"></p>
+          <p id="loading-hint" class="hidden mt-3 text-center text-sm text-gold-600 dark:text-gold-400 animate-pulse">Analyzing website...</p>
+
+          <!-- Feature cards -->
+          <section id="features" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+            <div class="feature-card">
+              <span class="feature-icon"><svg class="w-5 h-5 text-gold-500" fill="currentColor"><use href="#icon-magnifying-glass"/></svg></span>
+              <p class="font-semibold text-sm">Deep website crawl</p>
+              <p class="feature-desc">We read the landing page and every page that matters.</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon"><svg class="w-5 h-5 text-gold-500" fill="currentColor"><use href="#icon-cpu-chip"/></svg></span>
+              <p class="font-semibold text-sm">Smart link selection</p>
+              <p class="feature-desc">AI picks About, Products and Careers pages automatically.</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon"><svg class="w-5 h-5 text-gold-500" fill="currentColor"><use href="#icon-newspaper"/></svg></span>
+              <p class="font-semibold text-sm">Instant brochure</p>
+              <p class="feature-desc">A polished markdown brochure, streamed live as it's written.</p>
+            </div>
+          </section>
+
+          <!-- Result -->
+          <section id="result-card" class="hidden mt-6 rounded-3xl bg-white dark:bg-ink-900 border border-stone-300 dark:border-ink-700 shadow-2xl shadow-black/30 dark:shadow-black/60 overflow-hidden">
+            <div class="px-5 sm:px-7 py-4 border-b border-stone-200 dark:border-ink-700">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="result-title" class="font-bold">Generated Brochure</h2>
+                <div class="flex items-center gap-4 text-xs text-stone-500 dark:text-stone-400">
+                  <span class="flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="currentColor"><use href="#icon-clock"/></svg>
+                    <span id="elapsed" class="font-mono">0.0s</span>
+                  </span>
+                  <span class="hidden sm:flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="currentColor"><use href="#icon-sparkles"/></svg>
+                    <span id="active-model" class="font-mono"></span>
+                  </span>
+                </div>
+              </div>
+              <ul id="progress-list" class="flex flex-wrap gap-1.5 mt-3 empty:hidden"></ul>
+            </div>
+            <article id="brochure-output" class="markdown-body px-5 sm:px-8 py-6"></article>
+            <div class="flex flex-wrap gap-2 px-5 sm:px-7 py-4 border-t border-stone-200 dark:border-ink-700">
+              <button id="copy-btn" type="button" class="toolbar-btn">
+                <svg class="w-4 h-4" fill="currentColor"><use href="#icon-clipboard"/></svg> Copy Markdown
+              </button>
+              <button id="download-md-btn" type="button" class="toolbar-btn">
+                <svg class="w-4 h-4" fill="currentColor"><use href="#icon-arrow-down-tray"/></svg> .md
+              </button>
+              <button id="download-html-btn" type="button" class="toolbar-btn">
+                <svg class="w-4 h-4" fill="currentColor"><use href="#icon-arrow-down-tray"/></svg> .html
+              </button>
+              <button id="again-btn" type="button" class="toolbar-btn toolbar-btn-gold">
+                <svg class="w-4 h-4" fill="currentColor"><use href="#icon-arrow-path"/></svg> Generate Again
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-gold-400 text-ink-950 text-sm font-semibold px-5 py-2.5 rounded-2xl shadow-xl shadow-gold-500/30"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
